@@ -1,0 +1,174 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    @apply bg-warm-off-white text-slate-grey font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Luxury Glass Cards */
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-soft-luxury;
+  }
+  
+  .glass-card-luxury {
+    @apply bg-white/60 backdrop-blur-lg border border-white/30 shadow-luxury;
+  }
+  
+  .glass-card-gold {
+    @apply bg-gradient-to-br from-white/80 to-light-gold/30 backdrop-blur-md border border-muted-gold/20 shadow-gold;
+  }
+  
+  /* Premium Shadows */
+  .luxury-shadow {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .soft-luxury-shadow {
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.08);
+  }
+  
+  .gold-shadow {
+    box-shadow: 0 8px 32px -4px rgba(198, 167, 105, 0.25);
+  }
+  
+  /* Bento Grid Cards */
+  .bento-card {
+    @apply bg-white/90 backdrop-blur-sm rounded-3xl border border-white/40 p-8 transition-all duration-500 hover:shadow-luxury hover:-translate-y-2 hover:bg-white;
+  }
+  
+  .bento-card-luxury {
+    @apply bg-gradient-to-br from-white to-cream/50 backdrop-blur-md rounded-3xl border border-sage-green/20 p-8 transition-all duration-500 hover:shadow-soft-luxury hover:-translate-y-1;
+  }
+  
+  /* Premium Buttons */
+  .premium-button {
+    @apply px-10 py-4 rounded-full font-medium transition-all duration-500 transform hover:scale-105 active:scale-95 shadow-medium hover:shadow-large;
+  }
+  
+  .luxury-button {
+    @apply bg-gradient-to-r from-sage-green to-soft-olive text-white hover:from-soft-olive hover:to-sage-green shadow-luxury hover:shadow-soft-luxury;
+  }
+  
+  .gold-button {
+    @apply bg-gradient-to-r from-muted-gold to-gold-accent text-white hover:from-gold-accent hover:to-muted-gold shadow-gold hover:shadow-luxury;
+  }
+  
+  .whatsapp-button {
+    @apply bg-gradient-to-r from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700 shadow-luxury hover:shadow-soft-luxury;
+  }
+  
+  .secondary-button {
+    @apply bg-gradient-to-r from-sage-green to-light-sage text-white hover:from-soft-olive hover:to-sage-green shadow-soft-luxury hover:shadow-luxury;
+  }
+  
+  /* Typography */
+  .luxury-heading {
+    @apply font-elegant text-deep-charcoal tracking-wide;
+  }
+  
+  .premium-text {
+    @apply text-slate-grey leading-relaxed;
+  }
+  
+  .gold-accent-text {
+    @apply text-muted-gold font-medium;
+  }
+  
+  /* Background Gradients */
+  .luxury-gradient {
+    background: linear-gradient(135deg, #F8F7F4 0%, #F4F1EA 50%, #FAF8F3 100%);
+  }
+  
+  .sage-gradient {
+    background: linear-gradient(135deg, #A7C4A0 0%, #87986A 100%);
+  }
+  
+  .gold-gradient {
+    background: linear-gradient(135deg, #C6A769 0%, #D4AF37 50%, #F4E5C2 100%);
+  }
+  
+  /* Floating Elements */
+  .floating-element {
+    @apply animate-float-medium;
+  }
+  
+  .floating-element-slow {
+    @apply animate-float-slow;
+  }
+  
+  /* Organic Shapes */
+  .organic-shape {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+  
+  .organic-shape-alt {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  
+  /* Blur Elements */
+  .blur-element {
+    @apply backdrop-blur-lg bg-white/20;
+  }
+  
+  .blur-element-gold {
+    @apply backdrop-blur-md bg-light-gold/20;
+  }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(to bottom, #F8F7F4, #F4F1EA);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #A7C4A0, #87986A);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #87986A, #A7C4A0);
+}
+
+/* Selection Styling */
+::selection {
+  background: rgba(167, 196, 160, 0.3);
+  color: #1F2937;
+}
+
+/* Smooth Transitions */
+* {
+  transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus States */
+.focus-luxury:focus {
+  @apply outline-none ring-2 ring-sage-green/50 ring-offset-2 ring-offset-warm-off-white;
+}
+
+/* Loading States */
+.loading-shimmer {
+  background: linear-gradient(90deg, #F8F7F4 25%, #E8F3E6 50%, #F8F7F4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
